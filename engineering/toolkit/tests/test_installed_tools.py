@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from research_devkit import ProjectContext
 from research_devkit.cli_dispatch import dispatch_cli, module_command, python_command
+from research_devkit.file_merger import collect_files, merge_files
 from research_devkit.platform import (
     PlatformKind,
     detect_platform,
@@ -129,3 +130,23 @@ def test_report_bytes_and_failed_second_preparation(context: ProjectContext) -> 
         )
     assert old == (a.read_bytes(), b.read_bytes())
     assert not list(root.glob("*.tmp"))
+
+
+def test_relative_collect_then_merge(
+    context: ProjectContext, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(context.repo_root)
+    src = Path("src")
+    src.mkdir()
+    (src / "a.py").write_text("value = 1", encoding="utf-8")
+    files = collect_files(src, {"py"}, set())
+    out = (context.repo_root / "src" / "combined.md").resolve()
+    assert merge_files(files, out, src, "utf-8") == (1, 9, {"py": 1})
+    first = out.read_bytes()
+    assert b"Path: a.py" in first
+    monkeypatch.chdir(tmp_path)
+    assert merge_files(files, out, src, "utf-8", context=context) == (1, 9, {"py": 1})
+    assert out.read_bytes() == first
+    with pytest.raises(ValueError):
+        merge_files(files + [Path("elsewhere/oops")], out, src, "utf-8", context=context)
+    assert out.read_bytes() == first

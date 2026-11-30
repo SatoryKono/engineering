@@ -113,20 +113,30 @@ def merge_files(
 
     if context is None:
         context = ProjectContext(input_dir.resolve())
-        input_dir = context.repo_root
-    input_dir = context.input_path(input_dir)
+        input_root = context.repo_root
+    else:
+        input_root = context.input_path(input_dir)
     output_file = context.output_path(output_file)
-    # Validate the complete input list before truncating an existing destination.
+    # Keep the collected spelling for headers and resolve a separate path for I/O.
+    inputs: list[tuple[Path, Path]] = []
     for path in files:
-        ensure_path_within_root(path, input_dir)
-        if path.resolve() == output_file or (output_file.exists() and path.samefile(output_file)):
+        if path.is_relative_to(input_dir):
+            relative = path.relative_to(input_dir)
+        elif path.is_absolute():
+            relative = path.relative_to(input_root)
+        elif input_dir.is_absolute():
+            relative = path
+        else:
+            raise ValueError(f"input path is outside {input_dir}: {path}")
+        file_path = ensure_path_within_root(input_root / relative, input_root)
+        if file_path == output_file or (
+            output_file.exists() and file_path.exists() and file_path.samefile(output_file)
+        ):
             raise ValueError("merge destination is also an input")
+        inputs.append((relative, file_path))
     with output_file.open("w", encoding=encoding) as outf:
-        for file_path in files:
+        for rel_path, file_path in inputs:
             try:
-                # Calculate relative paths
-                rel_path = file_path.relative_to(input_dir)
-
                 # Read file content
                 content = file_path.read_text(encoding=encoding)
                 file_size = len(content.encode(encoding))
@@ -134,7 +144,7 @@ def merge_files(
                 # Write header and content
                 separator = "=" * 80
                 outf.write(f"{separator}\n")
-                outf.write(f"File: {file_path.name}\n")
+                outf.write(f"File: {rel_path.name}\n")
                 outf.write(f"Path: {rel_path}\n")
                 outf.write(f"{separator}\n")
                 outf.write(content)
@@ -145,7 +155,7 @@ def merge_files(
                 # Update statistics
                 files_processed += 1
                 total_bytes += file_size
-                ext = file_path.suffix.lstrip(".")
+                ext = rel_path.suffix.lstrip(".")
                 extension_counts[ext] = extension_counts.get(ext, 0) + 1
 
             except UnicodeDecodeError as e:
