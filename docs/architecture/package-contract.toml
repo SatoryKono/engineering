@@ -1,0 +1,29 @@
+bioetl_distributions = ["bioetl", "bioetl-engineering"]
+bioetl_imports = ["bioetl", "bioetl_engineering"]
+
+[[packages]]
+distribution = "toolkit"
+namespace = "research_devkit"
+directory = "engineering/toolkit"
+state = "planned"
+allowed = []
+legacy_distributions = ["research-dev-toolkit"]
+legacy_imports = []
+
+[[packages]]
+distribution = "memory"
+namespace = "repo_memory"
+directory = "engineering/memory"
+state = "planned"
+allowed = ["toolkit"]
+legacy_distributions = ["repo-memory"]
+legacy_imports = ["memory"]
+
+[[packages]]
+distribution = "agents"
+namespace = "repo_ai_tools"
+directory = "engineering/ai"
+state = "planned"
+allowed = ["toolkit"]
+legacy_distributions = ["repo-ai-tools"]
+legacy_imports = []

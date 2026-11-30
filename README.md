@@ -7,10 +7,12 @@ The destination called `engineering-infra` in file plan rev03 is this repository
 
 | Distribution | Python namespace | Responsibilities and allowed dependencies |
 | --- | --- | --- |
-| research-dev-toolkit | research_devkit | Project context, paths, CLI primitives and evidence verification. The base uses the standard library. |
-| repo-memory | repo_memory | Repository memory and proof ingestion. May use the toolkit and its evidence extra. |
-| repo-ai-tools | repo_ai_tools | Reusable review and diagnostic tools. May use the toolkit. Project policy belongs to the consumer. |
+| toolkit | research_devkit | Project context, paths, CLI primitives and evidence verification. The base uses the standard library. |
+| memory | repo_memory | Repository memory and proof ingestion. May use the toolkit and its evidence extra. |
+| agents | repo_ai_tools | Reusable review and diagnostic tools. May use the toolkit. Project policy belongs to the consumer. |
 
+The [package contract](docs/architecture/package-contract.toml) defines build directories, allowed edges and presence.
+The [architecture requirements](docs/architecture/requirements.md) map BioETL rules and all seven RF-002 files to owners and acceptance gates.
 All three packages must work independently of BioETL. See [AGENTS.md](AGENTS.md)
 for dependency and review rules. CodeRabbit and Copilot have repository-specific
 instructions in [.coderabbit.yaml](.coderabbit.yaml) and
@@ -31,14 +33,15 @@ python examples/minimal-consumer/check.py
 
 The example is a synthetic consumer. Its RF-001 smoke test reads its own
 metadata from any working directory. CLI, context and graph integration and
-the three package builds are `NOT_RUN` until their implementations land.
+all three builds, installations and installed API checks are `NOT_RUN` while the contract declares the packages planned.
+Packages CI reports these results separately for each distribution. A partially present directory fails the presence gate.
 
 ## Prepare RF-002
 
 1. Record the new source and destination commit IDs. Compare the toolkit-common
-   rows of rev03 against the source blobs and reclassify changed files. Record
+   rows of rev05 against the source blobs and reclassify changed files. Record
    path, owner, license, notices, operation ID and target for each selected file.
-2. Place common code and ProjectContext under `engineering/toolkit/src/research_devkit`.
+2. Verify ownership, blob, license and attribution for each selected source. Place common code and ProjectContext under `engineering/toolkit/src/research_devkit`.
    Preserve CLI arguments, exit codes and emitted schemas. Keep BioETL-specific
    defaults in its adapter. Test path resolution from an unrelated directory.
 3. Build and install the toolkit wheel in a clean environment. Verify VT-01,
