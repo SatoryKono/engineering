@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- RF-002 introduces the `toolkit` distribution and `toolkit merge` command. The installed suite covers explicit context, path policy, dispatch and staged reports on Windows and Linux.
+
 - The pre-RF-002 contract adopts the rev05 distribution names `toolkit`, `memory` and `agents`.
   Release manifests must use all three new keys. Python namespaces remain `research_devkit`,
   `repo_memory` and `repo_ai_tools`. RF-001 supplied no published wheels.

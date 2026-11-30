@@ -1,0 +1,124 @@
+{
+  "stage": "RF-002",
+  "plan": "rev07",
+  "plan_commit": "de8a3be6c9ffaa5e9455c79378b7013323e6a46b",
+  "source_repository": "SatoryKono/BioactivityDataAcquisition",
+  "source_commit": "c08a0b0fee46f4e2c4734b5707b68880ae5ecdc4",
+  "source_tree": "5ce19d42162f8ee694af3c02811b0ef470ff1d7d",
+  "destination_base": "14ee4afd0c26abcb566573d844da6105725de2a2",
+  "destination_base_tree": "e99258a5ebde3a90d4939b255b124d84ec20e2df",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 BioETL Contributors",
+  "source_license_path": "LICENSE",
+  "source_license_blob": "45f31f2512e357a7ab02e7ef1e2dfdbffe4b5cac",
+  "consumer_blobs": {
+    "LICENSE": "45f31f2512e357a7ab02e7ef1e2dfdbffe4b5cac",
+    "pyproject.toml": "2942d42daec5f123e84d28773aaec9e4268139f5",
+    "uv.lock": "8c31ee8802c8b8dd75078ddeab30ebfba002e2ea"
+  },
+  "files": [
+    {
+      "id": "F-1077",
+      "source": "scripts/engineering/common/__init__.py",
+      "blob": "c71c1cdcc504edfc333bdbcb7ef45bb9a27c23cd",
+      "sha256": "b6de99ffe4e904b01bcd5d14fb8baf352c21ce16e7df6bd20ec72f0f606b2476",
+      "destination": "engineering/toolkit/src/research_devkit/__init__.py",
+      "generic": "Module initializer; new explicit ProjectContext export",
+      "consumer": "Existing common import path and initializer",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1078",
+      "source": "scripts/engineering/common/cli_dispatch.py",
+      "blob": "e55db277447ef9b8e39e561eb6951ecdf7a98c50",
+      "sha256": "72bb4b5705654b1609ada603cef50b707997e81491a3db8a5bc5ac685f32866e",
+      "destination": "engineering/toolkit/src/research_devkit/cli_dispatch.py",
+      "generic": "CommandSpec, module_command, python_command, shell_command, run_command, dispatch_cli, print_help, print_unknown_command",
+      "consumer": "Router registry, project-specific PYTHONPATH and launch defaults",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1079",
+      "source": "scripts/engineering/common/file_merger.py",
+      "blob": "8b8a4bdb29350266403351a9094b765280bdf0e2",
+      "sha256": "fc3abd0f16801f0906914acf991f2e52b65787ad17a849d8d98665559eb99e0c",
+      "destination": "engineering/toolkit/src/research_devkit/file_merger.py",
+      "generic": "should_exclude_dir, collect_files, sort_files, merge_files, format_bytes, print_statistics, generate_tree_structure",
+      "consumer": "Root detection, CLI presets, layer/config/document modes",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1080",
+      "source": "scripts/engineering/common/platform.py",
+      "blob": "dede6fe11242e9119e6c3e9de85b809086e257c1",
+      "sha256": "db939baddee4cdb330c6b608ff3c342f98a4a0684fd666443371be13c577d85c",
+      "destination": "engineering/toolkit/src/research_devkit/platform.py",
+      "generic": "PlatformKind, PlatformInfo, detect_platform, script_command, ensure_user_executable",
+      "consumer": "Setup commands and wrapper locations",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1081",
+      "source": "scripts/engineering/common/repo_paths.py",
+      "blob": "5d37378cf79f90a1b7c05edab089d3de5ca58e55",
+      "sha256": "9a9c55bfbdcdd983e542594b8941e6ce7deda3a0afab1f887a42e3581ef2a4b9",
+      "destination": "engineering/toolkit/src/research_devkit/paths.py",
+      "generic": "ensure_path_within_root, resolve_cli_path, resolve_output_path, rebuild_confined_path, confined I/O and staged writes, ensure_safe_cli_argv, confine_cli_paths",
+      "consumer": "Repository discovery, default-root wrappers, argparse callback and service hostname policy",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1082",
+      "source": "scripts/engineering/common/report_outputs.py",
+      "blob": "6a4e70715405721b59cbb72c8af19733ed8138ed",
+      "sha256": "c88a4b0797a9e91cdc2055070d063e362f1764f7cc542152b16abb26d44a924a",
+      "destination": "engineering/toolkit/src/research_devkit/report_outputs.py",
+      "generic": "write_report_outputs",
+      "consumer": "Report schemas and output configuration",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    },
+    {
+      "id": "F-1474",
+      "source": "src/memory/fs_confine.py",
+      "blob": "ed9c0a293fc42abf061a63c352462e6057165714",
+      "sha256": "39ad4cf5f830033b07820f910e7ceb53e686c1f78f723fe4d3af0e820f96db70",
+      "destination": "engineering/toolkit/src/research_devkit/confinement.py",
+      "generic": "canonicalize_memory_path",
+      "consumer": "Existing import and consumer re-export on cutover",
+      "license": "MIT",
+      "attribution": "Copyright (c) 2026 BioETL Contributors"
+    }
+  ],
+  "rebound_rows": [
+    {
+      "id": "F-0232",
+      "source": "configs/quality/external_resource_inventory.json",
+      "plan_blob": "885db6a7e83653c299a027838169a691f4e056d9",
+      "current_blob": "12b00892b3ab4ddc562e8839202e84c5fbce2c41"
+    },
+    {
+      "id": "F-0754",
+      "source": "reports/quality/module-coverage-inventory.json",
+      "plan_blob": "7b6e3b0ce9170f44ec6d3704590c1baaadf3bcbe",
+      "current_blob": "0ede4fd1c9943a6f94269df80909b175ea0d7885"
+    },
+    {
+      "id": "F-1055",
+      "source": "scripts/engineering/ci/pr_lane_results.py",
+      "plan_blob": "8594526027f0d2603a18e68f27463e08e056194c",
+      "current_blob": "c5b03b2bcd4a2e9272d29b76e13286e3f257d6f0"
+    },
+    {
+      "id": "F-1390",
+      "source": "scripts/ops/observability/grafana/render_nav_bus.py",
+      "plan_blob": "82f15e9f44e0d4428f34022b72019d2aa145e242",
+      "current_blob": "7b290655fc1a6305c83dd59ed7c1dd67ededce5c"
+    }
+  ]
+}

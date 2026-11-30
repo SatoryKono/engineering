@@ -20,6 +20,7 @@ class Package:
     allowed: list[str]
     legacy_distributions: list[str]
     legacy_imports: list[str]
+    installed_tests: str | None = None
 
 
 @dataclass(frozen=True)

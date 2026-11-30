@@ -31,12 +31,13 @@ mypy scripts tests examples
 python examples/minimal-consumer/check.py
 ```
 
-The example is a synthetic consumer. Its RF-001 smoke test reads its own
-metadata from any working directory. CLI, context and graph integration and
-all three builds, installations and installed API checks are `NOT_RUN` while the contract declares the packages planned.
-Packages CI reports these results separately for each distribution. A partially present directory fails the presence gate.
+The minimal-consumer example checks its own metadata from any working directory. Packages CI separately builds, installs and exercises each transferred package. A partially present directory fails the presence gate.
 
-## Prepare RF-002
+## Toolkit transfer
+
+RF-002 builds the standard-library `toolkit` package and runs its installed pytest suite on each Packages runner. See the [toolkit guide](engineering/toolkit/README.md) and the [source provenance ledger](docs/architecture/rf002-provenance.json). The other two distributions remain planned.
+
+### Original preparation criteria
 
 1. Record the new source and destination commit IDs. Compare the toolkit-common
    rows of rev05 against the source blobs and reclassify changed files. Record

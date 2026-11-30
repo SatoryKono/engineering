@@ -1,7 +1,9 @@
 """Report package presence, builds and installed imports at the checked revision."""
 
 import argparse
+import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,7 +22,8 @@ def check_packages(
     contracts_result: str,
     summary: Path | None = None,
 ) -> bool:
-    stages = {p.distribution: ["NOT_RUN"] * 3 for p in contract.packages}
+    stages = {p.distribution: ["NOT_RUN"] * 4 for p in contract.packages}
+    artifacts: list[str] = []
     problems = [error for p in contract.packages if (error := presence_error(root, p))]
     transferred = [p for p in contract.packages if p.state == "transferred"]
     if not problems and transferred and contracts_result == "PASS":
@@ -32,6 +35,14 @@ def check_packages(
                 for p in transferred:
                     name, step = p.distribution, 0
                     dest = work / name / "dist"
+                    source = work / name / "source"
+                    shutil.copytree(
+                        root / p.directory,
+                        source,
+                        ignore=shutil.ignore_patterns(
+                            "__pycache__", "*.egg-info", "build", "dist", ".pytest_cache"
+                        ),
+                    )
                     subprocess.run(
                         [
                             sys.executable,
@@ -40,7 +51,7 @@ def check_packages(
                             "build",
                             "--outdir",
                             str(dest),
-                            str(root / p.directory),
+                            str(source),
                         ],
                         cwd=work,
                         check=True,
@@ -51,6 +62,10 @@ def check_packages(
                         or len(list(dest.glob("*.tar.gz"))) != 1
                     ):
                         raise ValueError(f"unexpected build artifacts for {name}")
+                    for artifact in sorted(dest.iterdir()):
+                        with artifact.open("rb") as stream:
+                            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                        artifacts.append(f"- `{artifact.name}` SHA-256 `{digest}`")
                     wheels[name] = wheel
                     stages[name][step] = "PASS"
                 # Resolve sibling requirements only to this checkout's wheels.
@@ -99,6 +114,32 @@ def check_packages(
                         check=True,
                     )
                     stages[name][step] = "PASS"
+                    if p.installed_tests:
+                        step = 3
+                        suite = work / name / "installed-tests"
+                        shutil.copytree(root / p.directory / p.installed_tests, suite)
+                        subprocess.run(
+                            [str(python), "-I", "-m", "pip", "install", "pytest==8.4.2"],
+                            cwd=work,
+                            check=True,
+                        )
+                        subprocess.run(
+                            [
+                                str(python),
+                                "-I",
+                                "-m",
+                                "pytest",
+                                "-q",
+                                "-ra",
+                                "--basetemp",
+                                str(work / name / "pytest-temp"),
+                                "--import-mode=importlib",
+                                str(suite),
+                            ],
+                            cwd=work,
+                            check=True,
+                        )
+                        stages[name][step] = "PASS"
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 stages[name][step] = "FAIL"
                 problems.append(str(error))
@@ -107,12 +148,12 @@ def check_packages(
         f"Checked revision: `{revision}`",
         f"Contract and fixture tests: **{contracts_result}**",
         "",
-        "| Distribution | State | Wheel/sdist | Clean install | Installed API import |",
-        "| --- | --- | --- | --- | --- |",
+        "| Distribution | State | Wheel/sdist | Clean install | Installed API import | Installed behavior |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for p in contract.packages:
         lines.append("| " + " | ".join([p.distribution, p.state, *stages[p.distribution]]) + " |")
-    report = "\n".join(lines + ["", *problems]) + "\n"
+    report = "\n".join(lines + ["", *artifacts, *problems]) + "\n"
     print(report)
     if summary is not None:
         with summary.open("a", encoding="utf-8") as stream:
