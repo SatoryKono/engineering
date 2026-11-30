@@ -29,19 +29,19 @@
     "packages": {
       "type": "object",
       "required": [
-        "research-dev-toolkit",
-        "repo-memory",
-        "repo-ai-tools"
+        "toolkit",
+        "memory",
+        "agents"
       ],
       "additionalProperties": false,
       "properties": {
-        "research-dev-toolkit": {
+        "toolkit": {
           "$ref": "#/$defs/package"
         },
-        "repo-memory": {
+        "memory": {
           "$ref": "#/$defs/package"
         },
-        "repo-ai-tools": {
+        "agents": {
           "$ref": "#/$defs/package"
         }
       }

@@ -1,6 +1,7 @@
 # Review guidelines
 
-- Check the package graph in README.md. Shared modules must not import BioETL.
+- Use the [package contract](docs/architecture/package-contract.toml) and
+  [architecture requirements](docs/architecture/requirements.md) for package boundaries. Shared modules must not import BioETL.
   The toolkit must not depend on memory or AI. Memory must not depend on AI.
   Inspect Python imports, dependency metadata, entry points and shell invocations.
 - Check CLI flags, exit codes, generated schemas and backwards compatibility.

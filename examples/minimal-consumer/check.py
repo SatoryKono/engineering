@@ -10,7 +10,7 @@ def main() -> None:
     if project["name"] != "engineering-minimal-consumer" or project["dependencies"]:
         raise ValueError("RF-001 expects a standalone consumer with no runtime dependencies")
     print("Consumer metadata: PASS")
-    print("Package CLI, context and graph: NOT_RUN (RF-001)")
+    print("Package CLI, context and graph: NOT_RUN (metadata-only example)")
 
 
 if __name__ == "__main__":
