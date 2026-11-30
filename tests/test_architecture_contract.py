@@ -68,6 +68,13 @@ class Contract(unittest.TestCase):
         self.assertCountEqual(release["properties"], names)
         self.assertIs(release["additionalProperties"], False)
 
+    def test_transferred_packages_declare_installed_suite(self) -> None:
+        for package in read_contract().packages:
+            if package.state == "transferred":
+                self.assertIsNotNone(package.installed_tests)
+                suite = ROOT / package.directory / (package.installed_tests or "")
+                self.assertTrue(list(suite.glob("test_*.py")))
+
     def test_applicability_and_acceptance(self) -> None:
         rules = rows("ENG-")
         ids = [row[0] for row in rules]

@@ -15,7 +15,11 @@ class PackagePresence(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.contract = read_contract()
+        source = read_contract()
+        self.contract = replace(
+            source,
+            packages=[replace(p, state="planned", installed_tests=None) for p in source.packages],
+        )
         self.planned = self.contract.packages[0]
         self.required = replace(self.planned, state="transferred")
         self.directory = self.root / self.planned.directory
