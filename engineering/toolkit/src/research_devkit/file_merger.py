@@ -40,7 +40,7 @@ def collect_files(input_dir: Path, extensions: set[str], exclude_dirs: set[str])
 
     for item in input_dir.rglob("*"):
         # Skip excluded directories
-        if any(should_exclude_dir(parent, exclude_dirs) for parent in item.parents):
+        if exclude_dirs.intersection(item.relative_to(input_dir).parts[:-1]):
             continue
 
         # Check if file matches extensions

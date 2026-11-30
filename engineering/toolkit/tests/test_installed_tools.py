@@ -150,3 +150,13 @@ def test_relative_collect_then_merge(
     with pytest.raises(ValueError):
         merge_files(files + [Path("elsewhere/oops")], out, src, "utf-8", context=context)
     assert out.read_bytes() == first
+
+
+def test_exclusions_are_relative_to_scan_root(tmp_path: Path) -> None:
+    directory = tmp_path / "build" / "project"
+    nested = directory / "nested" / "build"
+    nested.mkdir(parents=True)
+    retained = directory / "keep.py"
+    retained.touch()
+    (nested / "skip.py").touch()
+    assert collect_files(directory, {"py"}, {"build"}) == [retained]
