@@ -1,0 +1,37 @@
+name: Packages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install --group check
+      - run: ruff check .
+      - run: mypy scripts tests examples
+      - run: python -m unittest discover -s tests -v
+      - name: Check independent consumer outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python "${{ github.workspace }}/examples/minimal-consumer/check.py"
+      - name: Record RF-001 build status
+        shell: bash
+        run: |
+          for package in research-dev-toolkit repo-memory repo-ai-tools; do
+            echo "- $package wheel/sdist — NOT_RUN (RF-001)" >> "$GITHUB_STEP_SUMMARY"
+          done

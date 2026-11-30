@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ru-RU
+reviews:
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^main$"
+  path_instructions:
+    - path: "**/*"
+      instructions: >-
+        Apply AGENTS.md. Check package boundaries, including shell entry points,
+        CLI and schema compatibility and reproducible test evidence.
+        Flag sensitive data by location without copying its value.
+        Leave the merge decision to the owner.
