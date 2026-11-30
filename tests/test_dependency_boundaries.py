@@ -86,6 +86,7 @@ class DependencyBoundaries(unittest.TestCase):
             ("memory", "a.py", "importlib.import_module('repo_ai_tools.doctor')"),
             ("memory", "run.ps1", "python -m bioetl.run"),
             ("ai", "run.sh", "python -m bioetl_engineering.cli"),
+            ("memory", "job.yml", "run: python -m repo_ai_tools.doctor"),
             ("toolkit", "pyproject.toml", '[project]\ndependencies = ["repo-memory>=1"]'),
             ("memory", "pyproject.toml", '[project.scripts]\ncheck = "repo_ai_tools.cli:main"'),
         ]
