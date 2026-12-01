@@ -118,8 +118,11 @@ def check_packages(
                         step = 3
                         suite = work / name / "installed-tests"
                         shutil.copytree(root / p.directory / p.installed_tests, suite)
+                        test_dependencies = ["pytest==8.4.2"]
+                        if name == "toolkit":
+                            test_dependencies.append(f"toolkit[evidence] @ {wheels[name].as_uri()}")
                         subprocess.run(
-                            [str(python), "-I", "-m", "pip", "install", "pytest==8.4.2"],
+                            [str(python), "-I", "-m", "pip", "install", *test_dependencies],
                             cwd=work,
                             check=True,
                         )

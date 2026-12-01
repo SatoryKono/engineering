@@ -12,7 +12,12 @@ from research_devkit.paths import ensure_path_within_root, resolve_cli_path, res
 def test_installed_artifact() -> None:
     dist = distribution("toolkit")
     assert dist.metadata["Name"] == "toolkit"
-    assert dist.requires in (None, [])
+    assert dist.metadata.get_all("Provides-Extra") == ["evidence"]
+    assert {item.split(";")[0].strip() for item in dist.requires or []} == {
+        "jsonschema>=4.18",
+        "PyYAML>=6",
+    }
+    assert all(item.endswith('extra == "evidence"') for item in dist.requires or [])
     assert research_devkit.__all__ == ["ProjectContext"]
     assert Path(research_devkit.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     files = dist.files or []
