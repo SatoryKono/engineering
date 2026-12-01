@@ -10,7 +10,7 @@ from typing import Any
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
-from scripts.package_contract import PackageContract, read_contract
+from src.scripts.package_contract import PackageContract, read_contract
 
 LAUNCH = {".sh", ".ps1", ".cmd", ".bat", ".yaml", ".yml", ".json", ".cfg", ".ini", ".toml"}
 COMMAND_START = (

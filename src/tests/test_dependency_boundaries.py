@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.dependency_boundaries import violations
-from scripts.package_contract import ROOT
+from src.scripts.dependency_boundaries import violations
+from src.scripts.package_contract import ROOT
 
 
 class DependencyBoundaries(unittest.TestCase):
@@ -94,14 +94,14 @@ class DependencyBoundaries(unittest.TestCase):
         for folder, filename, source, form in cases:
             with self.subTest(folder=folder, source=source), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
-                path = root / "engineering" / folder / filename
+                path = root / "src" / folder / filename
                 path.parent.mkdir(parents=True)
                 path.write_text(source, encoding="utf-8")
                 distro = "agents" if folder == "ai" else folder
                 issues = violations(root)
                 self.assertEqual(len(issues), 1)
                 self.assertIn(
-                    f"ENG-001 {distro} engineering/{folder}/{filename} {form}:", issues[0]
+                    f"ENG-001 {distro} src/{folder}/{filename} {form}:", issues[0]
                 )
 
     def test_allowed_edges(self) -> None:
@@ -128,7 +128,7 @@ class DependencyBoundaries(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for folder, filename, source in cases:
-                path = root / "engineering" / folder / filename
+                path = root / "src" / folder / filename
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(source, encoding="utf-8")
             self.assertEqual(violations(root), [])

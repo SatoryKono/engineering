@@ -4,7 +4,7 @@ Engineering starts at [183f2e61](https://github.com/SatoryKono/engineering/tree/
 
 ## Applicability
 
-Each ENG requirement is mandatory within its stated scope. Source modalities are those of BioETL. “Both” assigns generic interface verification to engineering and facade/consumer verification to BioETL. Test references are unittest classes under `tests/`. VT references are acceptance gates in rev05.
+Each ENG requirement is mandatory within its stated scope. Source modalities are those of BioETL. “Both” assigns generic interface verification to engineering and facade/consumer verification to BioETL. Test references are unittest classes under `src/tests/`. VT references are acceptance gates in rev05.
 
 | Rule | Source and modality | Affected interface | Owner | Verification | Stage |
 | --- | --- | --- | --- | --- | --- |

@@ -27,13 +27,13 @@ jobs:
       - run: python -m pip install --upgrade "pip>=25.1"
       - run: python -m pip install --group check
       - run: ruff check .
-      - run: mypy scripts tests examples engineering/toolkit/src
+      - run: mypy src/scripts src/tests src/examples src/toolkit/src
       - name: Check architecture contracts and synthetic fixtures
         id: fixtures
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s src/tests -v
       - name: Check independent consumer outside the checkout
         working-directory: ${{ runner.temp }}
-        run: python "${{ github.workspace }}/examples/minimal-consumer/check.py"
+        run: python "${{ github.workspace }}/src/examples/minimal-consumer/check.py"
       - name: Report contract evidence and verify real package state
         if: ${{ !cancelled() }}
         shell: bash
@@ -45,4 +45,4 @@ jobs:
             failure) result=FAIL ;;
             *) result=NOT_RUN ;;
           esac
-          python -m scripts.check_packages --revision "$CHECKED_SHA" --contracts "$result" --summary "$GITHUB_STEP_SUMMARY"
+          python -m src.scripts.check_packages --revision "$CHECKED_SHA" --contracts "$result" --summary "$GITHUB_STEP_SUMMARY"

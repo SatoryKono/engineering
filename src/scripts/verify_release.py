@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 from packaging.utils import canonicalize_name, parse_wheel_filename
 from packaging.version import Version
 
-SCHEMA = Path(__file__).resolve().parents[1] / "release-manifest.schema.json"
+SCHEMA = Path(__file__).resolve().parents[2] / "release-manifest.schema.json"
 
 
 def verify(directory: Path, commit: str) -> None:

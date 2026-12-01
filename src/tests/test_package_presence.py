@@ -6,8 +6,8 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.check_packages import check_packages
-from scripts.package_contract import presence_error, read_contract
+from src.scripts.check_packages import check_packages
+from src.scripts.package_contract import presence_error, read_contract
 
 
 class PackagePresence(unittest.TestCase):

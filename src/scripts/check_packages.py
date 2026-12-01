@@ -12,7 +12,7 @@ from pathlib import Path
 
 from packaging.utils import parse_wheel_filename
 
-from scripts.package_contract import ROOT, PackageContract, presence_error, read_contract
+from src.scripts.package_contract import ROOT, PackageContract, presence_error, read_contract
 
 
 def check_packages(

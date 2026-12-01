@@ -4,7 +4,7 @@ bioetl_imports = ["bioetl", "bioetl_engineering"]
 [[packages]]
 distribution = "toolkit"
 namespace = "research_devkit"
-directory = "engineering/toolkit"
+directory = "src/toolkit"
 state = "transferred"
 installed_tests = "tests"
 allowed = []
@@ -14,7 +14,7 @@ legacy_imports = []
 [[packages]]
 distribution = "memory"
 namespace = "repo_memory"
-directory = "engineering/memory"
+directory = "src/memory"
 state = "planned"
 allowed = ["toolkit"]
 legacy_distributions = ["repo-memory"]
@@ -23,7 +23,7 @@ legacy_imports = ["memory"]
 [[packages]]
 distribution = "agents"
 namespace = "repo_ai_tools"
-directory = "engineering/ai"
+directory = "src/ai"
 state = "planned"
 allowed = ["toolkit"]
 legacy_distributions = ["repo-ai-tools"]

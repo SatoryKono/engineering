@@ -9,8 +9,8 @@ from pathlib import Path
 
 from jsonschema import ValidationError
 
-from scripts.package_contract import ROOT
-from scripts.verify_release import verify
+from src.scripts.package_contract import ROOT
+from src.scripts.verify_release import verify
 
 
 class ReleaseManifest(unittest.TestCase):
@@ -45,7 +45,7 @@ class ReleaseManifest(unittest.TestCase):
         result = subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "scripts/verify_release.py"),
+                str(ROOT / "src/scripts/verify_release.py"),
                 str(self.directory),
                 self.commit,
             ],
