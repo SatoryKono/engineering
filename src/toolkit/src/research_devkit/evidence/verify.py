@@ -108,15 +108,30 @@ class EvidenceVerifier:
     ) -> VerificationResult:
         """Verify integrity, freshness, completeness, authorization, and outcome."""
         errors = self._validate_schema(bundle, schema)
-        degradations: list[str] = []
         if errors:
             return VerificationResult("STOP", False, tuple(sorted(set(errors))), ())
 
+        try:
+            return self._verify_validated(bundle, repo_root, policy, check_current_source)
+        except (KeyError, TypeError, AttributeError):
+            return VerificationResult("STOP", False, ("invalid_bundle_shape",), ())
+
+    def _verify_validated(
+        self,
+        bundle: dict[str, Any],
+        repo_root: Path,
+        policy: dict[str, Any],
+        check_current_source: bool,
+    ) -> VerificationResult:
+        errors: list[str] = []
+        degradations: list[str] = []
         content = {key: value for key, value in bundle.items() if key != "bundle_digest"}
         if bundle["bundle_digest"] != canonical_digest(content):
             errors.append("tampered_bundle")
 
         claim = str(bundle["claim"])
+        if claim not in policy.get("claims", {}):
+            return VerificationResult("STOP", False, ("unsupported_claim:" + claim,), ())
         source = bundle["source"]
         errors.extend(self._bundle_policy_errors(bundle, policy, claim))
         if check_current_source:

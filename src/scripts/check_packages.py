@@ -122,7 +122,7 @@ def check_packages(
                         if name == "toolkit":
                             test_dependencies.append(f"toolkit[evidence] @ {wheels[name].as_uri()}")
                         subprocess.run(
-                            [str(python), "-I", "-m", "pip", "install", *test_dependencies],
+                            [str(python), "-I", "-m", "pip", "install", "-c", str(constraints), *test_dependencies],
                             cwd=work,
                             check=True,
                         )
