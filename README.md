@@ -25,24 +25,24 @@ Use Python 3.12 or 3.13 on Linux or Windows. From the repository root run
 `python -m pip install --group check` with pip 25.1 or newer, then run
 
 ```console
-python -m unittest discover -s tests -v
+python -m unittest discover -s src/tests -v
 ruff check .
-mypy scripts tests examples
-python examples/minimal-consumer/check.py
+mypy src/scripts src/tests src/examples
+python src/examples/minimal-consumer/check.py
 ```
 
 The minimal-consumer example checks its own metadata from any working directory. Packages CI separately builds, installs and exercises each transferred package. A partially present directory fails the presence gate.
 
 ## Toolkit transfer
 
-RF-002 builds the standard-library `toolkit` package and runs its installed pytest suite on each Packages runner. See the [toolkit guide](engineering/toolkit/README.md) and the [source provenance ledger](docs/architecture/rf002-provenance.json). The other two distributions remain planned.
+RF-002 builds the standard-library `toolkit` package and runs its installed pytest suite on each Packages runner. See the [toolkit guide](src/toolkit/README.md) and the [source provenance ledger](docs/architecture/rf002-provenance.json). The other two distributions remain planned.
 
 ### Original preparation criteria
 
 1. Record the new source and destination commit IDs. Compare the toolkit-common
    rows of rev05 against the source blobs and reclassify changed files. Record
    path, owner, license, notices, operation ID and target for each selected file.
-2. Verify ownership, blob, license and attribution for each selected source. Place common code and ProjectContext under `engineering/toolkit/src/research_devkit`.
+2. Verify ownership, blob, license and attribution for each selected source. Place common code and ProjectContext under `src/toolkit/src/research_devkit`.
    Preserve CLI arguments, exit codes and emitted schemas. Keep BioETL-specific
    defaults in its adapter. Test path resolution from an unrelated directory.
 3. Build and install the toolkit wheel in a clean environment. Verify VT-01,

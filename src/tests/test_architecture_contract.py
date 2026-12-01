@@ -10,7 +10,7 @@ import unittest
 
 from packaging.utils import canonicalize_name
 
-from scripts.package_contract import ROOT, read_contract
+from src.scripts.package_contract import ROOT, read_contract
 
 DOC = ROOT / "docs/architecture/requirements.md"
 SOURCE = "https://github.com/SatoryKono/BioactivityDataAcquisition/blob/"
@@ -42,9 +42,9 @@ class Contract(unittest.TestCase):
         self.assertEqual(
             {p.distribution: (p.namespace, p.directory, tuple(p.allowed)) for p in packages},
             {
-                "toolkit": ("research_devkit", "engineering/toolkit", ()),
-                "memory": ("repo_memory", "engineering/memory", ("toolkit",)),
-                "agents": ("repo_ai_tools", "engineering/ai", ("toolkit",)),
+                "toolkit": ("research_devkit", "src/toolkit", ()),
+                "memory": ("repo_memory", "src/memory", ("toolkit",)),
+                "agents": ("repo_ai_tools", "src/ai", ("toolkit",)),
             },
         )
         distributions = [
@@ -93,7 +93,7 @@ class Contract(unittest.TestCase):
                     if check in GATES:
                         continue
                     module, cls = check.split(".")
-                    tree = ast.parse((ROOT / "tests" / f"{module}.py").read_text(encoding="utf-8"))
+                    tree = ast.parse((ROOT / "src/tests" / f"{module}.py").read_text(encoding="utf-8"))
                     self.assertTrue(
                         any(
                             isinstance(c, ast.ClassDef)
@@ -121,14 +121,14 @@ class Contract(unittest.TestCase):
                 self.assertIn("(docs/architecture/" + target + ")", content)
 
     def test_script_names_and_current_commands(self) -> None:
-        for directory in ("scripts", "examples"):
+        for directory in ("src/scripts", "src/examples"):
             for path in (ROOT / directory).rglob("*"):
                 if path.suffix == ".py":
                     self.assertRegex(path.stem, r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
                 elif path.suffix in {".ps1", ".sh", ".bat", ".cmd"}:
                     self.assertRegex(path.stem, r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
         result = subprocess.run(
-            [sys.executable, "-B", "-m", "scripts.check_packages", "--help"],
+            [sys.executable, "-B", "-m", "src.scripts.check_packages", "--help"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -138,7 +138,7 @@ class Contract(unittest.TestCase):
             self.assertIn(flag, result.stdout)
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
-                [sys.executable, "-B", str(ROOT / "examples/minimal-consumer/check.py")],
+                [sys.executable, "-B", str(ROOT / "src/examples/minimal-consumer/check.py")],
                 cwd=tmp,
                 capture_output=True,
                 text=True,

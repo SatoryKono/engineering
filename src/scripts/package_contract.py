@@ -7,7 +7,7 @@ from typing import Literal
 
 from packaging.utils import canonicalize_name
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / "docs/architecture/package-contract.toml"
 
 
