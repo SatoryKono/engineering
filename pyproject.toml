@@ -28,5 +28,6 @@ extend-select = ["FA", "UP006", "UP007", "UP045"]
 
 [tool.mypy]
 explicit_package_bases = true
+mypy_path = "$MYPY_CONFIG_FILE_DIR/src/toolkit/src"
 python_version = "3.12"
 disallow_untyped_defs = true

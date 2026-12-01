@@ -3,6 +3,9 @@ import sys
 from importlib.metadata import distribution
 from pathlib import Path
 
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+
 import pytest
 import research_devkit
 from research_devkit import ProjectContext
@@ -12,7 +15,16 @@ from research_devkit.paths import ensure_path_within_root, resolve_cli_path, res
 def test_installed_artifact() -> None:
     dist = distribution("toolkit")
     assert dist.metadata["Name"] == "toolkit"
-    assert dist.requires in (None, [])
+    assert dist.metadata.get_all("Provides-Extra") == ["evidence"]
+    requirements = [Requirement(item) for item in dist.requires or []]
+    assert {(canonicalize_name(r.name), str(r.specifier)) for r in requirements} == {
+        ("jsonschema", ">=4.18"),
+        ("pyyaml", ">=6"),
+    }
+    for requirement in requirements:
+        assert requirement.marker is not None
+        assert requirement.marker.evaluate({"extra": "evidence"})
+        assert not requirement.marker.evaluate({"extra": ""})
     assert research_devkit.__all__ == ["ProjectContext"]
     assert Path(research_devkit.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     files = dist.files or []

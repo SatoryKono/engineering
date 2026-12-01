@@ -12,6 +12,9 @@ license-files = ["LICENSE"]
 readme = "README.md"
 dependencies = []
 
+[project.optional-dependencies]
+evidence = ["jsonschema>=4.18", "PyYAML>=6"]
+
 [project.scripts]
 toolkit = "research_devkit.cli:main"
 
