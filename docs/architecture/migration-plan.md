@@ -2,7 +2,7 @@
 
 Status checked on 2026-12-09 against [engineering `26eff27f`](https://github.com/SatoryKono/engineering/commit/26eff27fe159f5fdbeba387f50fef007c032992b) and [BioETL `34a2b975`](https://github.com/SatoryKono/BioactivityDataAcquisition/commit/34a2b975159c40b7bdc62389a653152a1b359756).
 
-Use [the migration epic and its ordered issues](https://github.com/SatoryKono/engineering/issues/4) as the public tracker and [the package contract](package-contract.toml) for build roots, presence and allowed dependencies. The rev02 file plan supplies historical case IDs. The RF-002 provenance ledger records the rev07 snapshot used for that stage. The epic uses rev09; the later rev13 status plan records the RF-003 provider and consumer pilots and retains the same remaining order. None of these revision labels establishes that an individual acceptance gate passed. Do not publish or substitute a reconstructed register for the original rev07 source register.
+Use [the migration epic and its ordered issues](https://github.com/SatoryKono/engineering/issues/4) as the public tracker and [the package contract](package-contract.toml) for build roots, presence and allowed dependencies. The rev02 file plan supplies historical case IDs. The RF-002 provenance ledger records the rev07 snapshot used for that stage. The epic uses rev09; the later rev13 status plan records the RF-003 provider and consumer pilots and retains the same remaining order. None of these revision labels establishes that an individual acceptance gate passed. The approved working replacement for RF-003 does not establish historical rev07 completeness.
 
 | Stage | Acceptance or remaining work |
 | --- | --- |
@@ -15,9 +15,9 @@ Use [the migration epic and its ordered issues](https://github.com/SatoryKono/en
 
 ## RF-003: known file-level VT-00 evidence
 
-See the [proposed replacement register](rf003-vt00-replacement.md) for a
+See the [approved working replacement register](rf003-vt00-replacement.md) for a
 complete reconciliation of the available rev02 RF-003 rows and merged changes.
-Owner acceptance of the replacement remains pending.
+[Owner decision](https://github.com/SatoryKono/engineering/issues/7#issuecomment-7556891768): accepted as the working replacement only. VT-00 and operation dispositions remain open.
 
 This matrix is scoped to the ten known RF-003 rows with source blobs in rev02. All ten match the [rev07 Git source baseline](https://github.com/SatoryKono/BioactivityDataAcquisition/commit/de8a3be6c9ffaa5e9455c79378b7013323e6a46b); this comparison does **not** establish that rev07 lists exactly these rows or approves these destinations. The current column was also compared with the [accepted #13630 merge](https://github.com/SatoryKono/BioactivityDataAcquisition/commit/14536032429092b64f74ec63747a1641fabc840e); all ten current blobs equal that accepted merge. The two changes from the baseline are therefore already present in the reviewed implementation, not new drift after its merge.
 
@@ -44,9 +44,8 @@ The consumer pilot pins the provider revision and uses the external verifier
 only when enabled; the production dependency cutover and lock update belong
 to RF-007. No checks are waived.
 
-To complete VT-00, obtain the original rev07 RF-003 file and operation rows,
-reconcile all source IDs, paths, target owners and destinations against the two
-repositories, and record a disposition for every difference in #7. If the
-original register cannot be recovered, a replacement baseline needs explicit
-acceptance before it can satisfy the gate. Do not infer acceptance from the
-ten-row overlap or from successful wheel tests.
+To complete VT-00, use the approved working replacement to reconcile the
+source IDs, paths, owners and destinations, and record a decision for each
+difference in #7. The original rev07 is not required to use this working
+replacement, but historical completeness remains unknown. Successful wheel
+tests do not settle individual operation differences.

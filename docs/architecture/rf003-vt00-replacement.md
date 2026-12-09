@@ -1,7 +1,8 @@
-# RF-003: proposed replacement register for VT-00
+# RF-003: approved working replacement register for VT-00
 
-**Awaiting owner acceptance.** This is a replacement candidate, not the missing
-rev07 register and not a claim that VT-00 passed. It is limited to RF-003
+**Accepted as the working replacement only** on 2026-12-09 ([decision](https://github.com/SatoryKono/engineering/issues/7#issuecomment-7556891768)).
+This is not the missing rev07 register, approval of operation dispositions,
+or a claim that VT-00 passed. It is limited to RF-003
 ([issue #7](https://github.com/SatoryKono/engineering/issues/7)); it does not change the release or migration gates.
 
 [Machine-readable register](rf003-vt00-replacement.json) includes all 25 RF-003
@@ -38,14 +39,12 @@ are marked as collateral, not proof of RF-003 acceptance.
   standalone router, pilot and CI paths are not silently accepted as
   equivalent. The JSON records each affected operation explicitly.
 
-## Decision needed
+## Remaining acceptance work
 
-1. Accept this register as the replacement scope for VT-00, or supply a broader
-   verified source scope. Do not retrospectively label it rev07.
+1. Use this register as the approved working scope; do not relabel it as rev07.
 2. Resolve each differing, partially implemented or unchanged operation:
    accept the observed placement only with adequate behavior evidence; keep
    missing requirements open or explicitly assign them to a later issue.
    For OP-2368, decide whether to keep separate BioETL routing or require
    a dedicated router and its CI/pilot/ingest acceptance cases.
-3. Record the decision and links in #7 before closing VT-00. Approval to
-   prepare this register is not approval to close the gate.
+3. Record the decision and links in #7 before closing VT-00. Approval of the working register does not close the gate.

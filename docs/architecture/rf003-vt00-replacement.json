@@ -1,6 +1,6 @@
 {
-  "register": "RF-003 VT-00 replacement candidate v1",
-  "decision": "pending_owner_approval",
+  "register": "RF-003 VT-00 working replacement v1",
+  "decision": "accepted_as_working_replacement_only",
   "not_original_rev07": true,
   "scope": "All 25 RF-003 file rows and 27 RF-003 operation rows from the available rev02 archive; five planned destination cross-references from rev11; merged-pr file inventory for implementation. Historical rev07 completeness is unknown.",
   "provenance": {
@@ -1419,5 +1419,12 @@
       ],
       "classification": "implementation_or_validation_evidence"
     }
-  ]
+  ],
+  "decision_record": {
+    "date": "2026-12-09",
+    "url": "https://github.com/SatoryKono/engineering/issues/7#issuecomment-7556891768",
+    "vt00": "open",
+    "issue7": "open",
+    "operation_dispositions_accepted": false
+  }
 }
