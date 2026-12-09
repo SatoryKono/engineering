@@ -1,0 +1,1423 @@
+{
+  "register": "RF-003 VT-00 replacement candidate v1",
+  "decision": "pending_owner_approval",
+  "not_original_rev07": true,
+  "scope": "All 25 RF-003 file rows and 27 RF-003 operation rows from the available rev02 archive; five planned destination cross-references from rev11; merged-pr file inventory for implementation. Historical rev07 completeness is unknown.",
+  "provenance": {
+    "rev02_archive_integrity": "14/14 SHA-256 entries verified",
+    "rev07_git_baseline": "de8a3be6c9ffaa5e9455c79378b7013323e6a46b",
+    "pinned_current_refs": {
+      "SatoryKono/engineering": "26eff27fe159f5fdbeba387f50fef007c032992b",
+      "SatoryKono/BioactivityDataAcquisition": "34a2b975159c40b7bdc62389a653152a1b359756"
+    },
+    "accepted_merges": [
+      {
+        "repo": "SatoryKono/engineering",
+        "pr": 17,
+        "commit": "26eff27fe159f5fdbeba387f50fef007c032992b"
+      },
+      {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "pr": 13622,
+        "commit": "b5bd279b7e9c94833611593b818fa442b112b133"
+      },
+      {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "pr": 13630,
+        "commit": "14536032429092b64f74ec63747a1641fabc840e"
+      }
+    ]
+  },
+  "files": [
+    {
+      "file_id": "F-1786",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/memory/proof.py",
+        "rev02_git_blob": "6e4f0408f5ca353dc257a8505bde3213e2bca80f",
+        "rev07_git_baseline_blob": "6e4f0408f5ca353dc257a8505bde3213e2bca80f",
+        "accepted_bioetl_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1",
+        "current_bioetl_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+      },
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/verify.py",
+        "action": "Разделить"
+      },
+      "operation_ids": [
+        "OP-1768",
+        "OP-1769",
+        "OP-2347",
+        "OP-2348",
+        "OP-2349",
+        "OP-2350",
+        "OP-2351",
+        "OP-2391"
+      ]
+    },
+    {
+      "file_id": "F-1787",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/memory/proof_ci.py",
+        "rev02_git_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c",
+        "rev07_git_baseline_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c",
+        "accepted_bioetl_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c",
+        "current_bioetl_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_ci.py",
+        "original_path": "src/bioetl_engineering/proof_ci.py",
+        "action": "Переместить локально"
+      },
+      "operation_ids": [
+        "OP-1770",
+        "OP-1771"
+      ]
+    },
+    {
+      "file_id": "F-1788",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/memory/proof_cli.py",
+        "rev02_git_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b",
+        "rev07_git_baseline_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b",
+        "accepted_bioetl_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b",
+        "current_bioetl_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b"
+      },
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/cli.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/cli.py",
+        "action": "Разделить"
+      },
+      "operation_ids": [
+        "OP-1772",
+        "OP-2368",
+        "OP-2369"
+      ]
+    },
+    {
+      "file_id": "F-1904",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/security/test_memory_path_confinement.py",
+        "rev02_git_blob": "eec54c22aa820020035e99cd47751888a4a2cc03",
+        "rev07_git_baseline_blob": "eec54c22aa820020035e99cd47751888a4a2cc03",
+        "accepted_bioetl_blob": "eec54c22aa820020035e99cd47751888a4a2cc03",
+        "current_bioetl_blob": "eec54c22aa820020035e99cd47751888a4a2cc03"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/security/test_memory_path_confinement.py",
+        "original_path": "tests/security/test_memory_path_confinement.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-1926"
+      ]
+    },
+    {
+      "file_id": "F-1928",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+        "rev02_git_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766",
+        "rev07_git_baseline_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766",
+        "accepted_bioetl_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766",
+        "current_bioetl_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+        "original_path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-1950"
+      ]
+    },
+    {
+      "file_id": "F-2214",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_proof_gate.py",
+        "rev02_git_blob": "078a65f3738a86d93fd379ded2414528922c4370",
+        "rev07_git_baseline_blob": "078a65f3738a86d93fd379ded2414528922c4370",
+        "accepted_bioetl_blob": "078a65f3738a86d93fd379ded2414528922c4370",
+        "current_bioetl_blob": "078a65f3738a86d93fd379ded2414528922c4370"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_proof_gate.py",
+        "original_path": "tests/unit/memory/test_proof_gate.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-2236"
+      ]
+    },
+    {
+      "file_id": "F-2253",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+        "rev02_git_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a",
+        "rev07_git_baseline_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a",
+        "accepted_bioetl_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a",
+        "current_bioetl_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+        "original_path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-2275"
+      ]
+    },
+    {
+      "file_id": "F-2264",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+        "rev02_git_blob": "754dc2f252d95506aeb1fdaa8d63a18b7dd5fc8b",
+        "rev07_git_baseline_blob": "754dc2f252d95506aeb1fdaa8d63a18b7dd5fc8b",
+        "accepted_bioetl_blob": "2eb86f12781b477b522e75f3293ff7055b996654",
+        "current_bioetl_blob": "2eb86f12781b477b522e75f3293ff7055b996654"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+        "original_path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-2286"
+      ]
+    },
+    {
+      "file_id": "F-2279",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+        "rev02_git_blob": "167f3ab2383da721045163f4ef68233f63173045",
+        "rev07_git_baseline_blob": "167f3ab2383da721045163f4ef68233f63173045",
+        "accepted_bioetl_blob": "167f3ab2383da721045163f4ef68233f63173045",
+        "current_bioetl_blob": "167f3ab2383da721045163f4ef68233f63173045"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+        "original_path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-2301"
+      ]
+    },
+    {
+      "file_id": "F-2280",
+      "source": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+        "rev02_git_blob": "47d64eb79293737380c7fc25187314525df9729e",
+        "rev07_git_baseline_blob": "47d64eb79293737380c7fc25187314525df9729e",
+        "accepted_bioetl_blob": "47d64eb79293737380c7fc25187314525df9729e",
+        "current_bioetl_blob": "47d64eb79293737380c7fc25187314525df9729e"
+      },
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+        "original_path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+        "action": "Оставить и адаптировать"
+      },
+      "operation_ids": [
+        "OP-2302"
+      ]
+    },
+    {
+      "file_id": "F-2324",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/__init__.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/__init__.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2346"
+      ]
+    },
+    {
+      "file_id": "F-2325",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/models.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/models.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2347"
+      ]
+    },
+    {
+      "file_id": "F-2326",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/serialization.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/serialization.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2348"
+      ]
+    },
+    {
+      "file_id": "F-2327",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/source.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/source.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2349"
+      ]
+    },
+    {
+      "file_id": "F-2328",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/policy.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/policy.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2350"
+      ]
+    },
+    {
+      "file_id": "F-2329",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/bundle.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/bundle.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2351"
+      ]
+    },
+    {
+      "file_id": "F-2335",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/tests/test_evidence_compatibility.py",
+        "original_path": "engineering/toolkit/tests/test_evidence_compatibility.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2357"
+      ]
+    },
+    {
+      "file_id": "F-2345",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/__init__.py",
+        "original_path": "src/bioetl_engineering/__init__.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2366"
+      ]
+    },
+    {
+      "file_id": "F-2347",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_router.py",
+        "original_path": "src/bioetl_engineering/proof_router.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2368"
+      ]
+    },
+    {
+      "file_id": "F-2348",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_pilot.py",
+        "original_path": "src/bioetl_engineering/proof_pilot.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2369"
+      ]
+    },
+    {
+      "file_id": "F-2369",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/ports.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/ports.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2390"
+      ]
+    },
+    {
+      "file_id": "F-2370",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_command_policy.py",
+        "original_path": "src/bioetl_engineering/proof_command_policy.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2391"
+      ]
+    },
+    {
+      "file_id": "F-2372",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "configs/quality/engineering_release_set.schema.json",
+        "original_path": "configs/quality/engineering_release_set.schema.json",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2393"
+      ]
+    },
+    {
+      "file_id": "F-2374",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+        "original_path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2395"
+      ]
+    },
+    {
+      "file_id": "F-2378",
+      "source": null,
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/tests/test_command_authorization.py",
+        "original_path": "engineering/toolkit/tests/test_command_authorization.py",
+        "action": "Создать"
+      },
+      "operation_ids": [
+        "OP-2399"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "operation_id": "OP-1768",
+      "file_ids": [
+        "F-1786"
+      ],
+      "sources": [
+        "rev02",
+        "rev11"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/verify.py",
+        "action": "Изменение/создание",
+        "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+          "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1769",
+      "file_ids": [
+        "F-1786"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/memory/proof.py",
+        "original_path": "src/memory/proof.py",
+        "action": "Фасад совместимости",
+        "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+      },
+      "disposition": "partially_implemented",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        }
+      ],
+      "finding": "Delegation exists behind the pilot flag, but the legacy implementation remains and is the default. Not a thin facade.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1770",
+      "file_ids": [
+        "F-1787"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_ci.py",
+        "original_path": "src/bioetl_engineering/proof_ci.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "planned_path_absent",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof_ci.py",
+          "git_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "scripts/engineering/ci/pr_lane_results.py",
+          "git_blob": "f75f15343c337b7f8a04bf9c3a1db08fa701c647"
+        }
+      ],
+      "finding": "Legacy proof_ci stays in place. Related CI changes do not certify the relocation.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1771",
+      "file_ids": [
+        "F-1787"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/memory/proof_ci.py",
+        "original_path": "src/memory/proof_ci.py",
+        "action": "Фасад совместимости",
+        "git_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c"
+      },
+      "disposition": "unchanged_not_facade",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof_ci.py",
+          "git_blob": "7951f485e9f936ac31c43bbb7068e1b9c7218e3c"
+        }
+      ],
+      "finding": "The legacy module matches the baseline byte for byte; not evidence of a new facade.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1772",
+      "file_ids": [
+        "F-1788"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/cli.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/cli.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "planned_path_absent",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof_cli.py",
+          "git_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b"
+        }
+      ],
+      "finding": "The planned generic CLI is absent; the BioETL CLI remains consumer-owned.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1926",
+      "file_ids": [
+        "F-1904"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/security/test_memory_path_confinement.py",
+        "original_path": "tests/security/test_memory_path_confinement.py",
+        "action": "Изменение/создание",
+        "git_blob": "eec54c22aa820020035e99cd47751888a4a2cc03"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/security/test_memory_path_confinement.py",
+          "git_blob": "eec54c22aa820020035e99cd47751888a4a2cc03"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-1950",
+      "file_ids": [
+        "F-1928"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+        "original_path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+        "action": "Изменение/создание",
+        "git_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/memory/test_gate_evidence_ingestion.py",
+          "git_blob": "2cfef46aa3d5abffad88606fdca3d151c9331766"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2236",
+      "file_ids": [
+        "F-2214"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/memory/test_proof_gate.py",
+        "original_path": "tests/unit/memory/test_proof_gate.py",
+        "action": "Изменение/создание",
+        "git_blob": "078a65f3738a86d93fd379ded2414528922c4370"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/memory/test_proof_gate.py",
+          "git_blob": "078a65f3738a86d93fd379ded2414528922c4370"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2275",
+      "file_ids": [
+        "F-2253"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+        "original_path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+        "action": "Изменение/создание",
+        "git_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/scripts/ci/test_proof_closeout_runner.py",
+          "git_blob": "a6ef1027cf02b2f59dd8232e5f9d70ec4520f82a"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2286",
+      "file_ids": [
+        "F-2264"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+        "original_path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+        "action": "Изменение/создание",
+        "git_blob": "2eb86f12781b477b522e75f3293ff7055b996654"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+          "git_blob": "2eb86f12781b477b522e75f3293ff7055b996654"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2301",
+      "file_ids": [
+        "F-2279"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+        "original_path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+        "action": "Изменение/создание",
+        "git_blob": "167f3ab2383da721045163f4ef68233f63173045"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/scripts/repo/test_closeout_git_safety.py",
+          "git_blob": "167f3ab2383da721045163f4ef68233f63173045"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2302",
+      "file_ids": [
+        "F-2280"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+        "original_path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+        "action": "Изменение/создание",
+        "git_blob": "47d64eb79293737380c7fc25187314525df9729e"
+      },
+      "disposition": "unchanged_not_adapted",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/scripts/repo/test_closeout_runtime.py",
+          "git_blob": "47d64eb79293737380c7fc25187314525df9729e"
+        }
+      ],
+      "finding": "Baseline blob unchanged; the original test is present, but planned adaptation and a fresh standalone execution are not inferred.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2346",
+      "file_ids": [
+        "F-2324"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/__init__.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/__init__.py",
+        "action": "Изменение/создание",
+        "git_blob": "3a437646af2ab95d0ae234f2c1a5568c5359bef5"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/__init__.py",
+          "git_blob": "3a437646af2ab95d0ae234f2c1a5568c5359bef5"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2347",
+      "file_ids": [
+        "F-1786",
+        "F-2325"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/models.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/models.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/serialization.py",
+          "git_blob": "227a9bb729fb437227ed2198200667e6121b3f47"
+        },
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+          "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+        },
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/bundle.py",
+          "git_blob": "79b7a424fc03c691f551485c927b1b271de45381"
+        }
+      ],
+      "finding": "ProofError, VerificationResult and ReceiptInput have separate owners; models.py is absent.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2348",
+      "file_ids": [
+        "F-1786",
+        "F-2326"
+      ],
+      "sources": [
+        "rev02",
+        "rev11"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/serialization.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/serialization.py",
+        "action": "Изменение/создание",
+        "git_blob": "227a9bb729fb437227ed2198200667e6121b3f47"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/serialization.py",
+          "git_blob": "227a9bb729fb437227ed2198200667e6121b3f47"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2349",
+      "file_ids": [
+        "F-1786",
+        "F-2327"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/source.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/source.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+          "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        }
+      ],
+      "finding": "Shared verification exposes SourceIdentity; BioETL retains discovery and Git scope. The proposed common source.py is absent.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2350",
+      "file_ids": [
+        "F-1786",
+        "F-2328"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/policy.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/policy.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+          "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        }
+      ],
+      "finding": "The common verifier consumes inputs; BioETL still loads policy and schemas. The proposed policy.py is absent.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2351",
+      "file_ids": [
+        "F-1786",
+        "F-2329"
+      ],
+      "sources": [
+        "rev02",
+        "rev11"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/bundle.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/bundle.py",
+        "action": "Изменение/создание",
+        "git_blob": "79b7a424fc03c691f551485c927b1b271de45381"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/bundle.py",
+          "git_blob": "79b7a424fc03c691f551485c927b1b271de45381"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2357",
+      "file_ids": [
+        "F-2335"
+      ],
+      "sources": [
+        "rev02",
+        "rev11"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/tests/test_evidence_compatibility.py",
+        "original_path": "engineering/toolkit/tests/test_evidence_compatibility.py",
+        "action": "Изменение/создание",
+        "git_blob": "3211f0f79408fec27fcadd107d2f391a9b530592"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/tests/test_evidence_compatibility.py",
+          "git_blob": "3211f0f79408fec27fcadd107d2f391a9b530592"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2366",
+      "file_ids": [
+        "F-2345"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/__init__.py",
+        "original_path": "src/bioetl_engineering/__init__.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/bioetl_engineering/toolchain_identity.py",
+          "git_blob": "88daab567a94c875244ffd52c248ae735ccb6d51"
+        }
+      ],
+      "finding": "Adapter module exists under the namespace; a distinct package initializer and installed BioETL packaging are not proved.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2368",
+      "file_ids": [
+        "F-1788",
+        "F-2347"
+      ],
+      "sources": [
+        "rev02",
+        "rev11"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_router.py",
+        "original_path": "src/bioetl_engineering/proof_router.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "path_and_scope_difference",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof_cli.py",
+          "git_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/bioetl_engineering/toolchain_identity.py",
+          "git_blob": "88daab567a94c875244ffd52c248ae735ccb6d51"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "scripts/engineering/ci/pr_lane_results.py",
+          "git_blob": "f75f15343c337b7f8a04bf9c3a1db08fa701c647"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": ".github/workflows/rf002-toolkit-pilot.yml",
+          "git_blob": "58dc6c0a58ecaa2ffd47c3327fc1404e26fecac4"
+        }
+      ],
+      "finding": "No standalone router. CLI remains unchanged; verifier dispatch, installed identity and the pilot CI are split. Equivalent end-to-end CI/pilot/ingest routing was not established by this comparison.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2369",
+      "file_ids": [
+        "F-1788",
+        "F-2348"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_pilot.py",
+        "original_path": "src/bioetl_engineering/proof_pilot.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "planned_path_absent",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof_cli.py",
+          "git_blob": "b0e19ec17a3dac37dc6b44f49ddb9ce4efd1cb4b"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": ".github/workflows/rf002-toolkit-pilot.yml",
+          "git_blob": "58dc6c0a58ecaa2ffd47c3327fc1404e26fecac4"
+        }
+      ],
+      "finding": "No standalone proof_pilot.py; the workflow is related evidence, not equivalent proof of all planned pilot commands.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2390",
+      "file_ids": [
+        "F-2369"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/src/research_devkit/evidence/ports.py",
+        "original_path": "engineering/toolkit/src/research_devkit/evidence/ports.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+          "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        }
+      ],
+      "finding": "A verifier callback taking (command, argv) exists. No separate ports.py or standalone enriched port contract has been shown.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2391",
+      "file_ids": [
+        "F-1786",
+        "F-2370"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "src/bioetl_engineering/proof_command_policy.py",
+        "original_path": "src/bioetl_engineering/proof_command_policy.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "different_layout",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/memory/proof.py",
+          "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1"
+        }
+      ],
+      "finding": "Exact command policy remains in the BioETL module rather than a standalone proof_command_policy.py.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2393",
+      "file_ids": [
+        "F-2372"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "configs/quality/engineering_release_set.schema.json",
+        "original_path": "configs/quality/engineering_release_set.schema.json",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "manifest_only",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "configs/quality/engineering_release_set.json",
+          "git_blob": "45396b8b7368bc5cd328ee4e00293a7f98fe8148"
+        },
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "src/bioetl_engineering/toolchain_identity.py",
+          "git_blob": "88daab567a94c875244ffd52c248ae735ccb6d51"
+        }
+      ],
+      "finding": "Pilot JSON manifest and reader exist; the planned standalone consumer schema is absent. Provider release-manifest.schema.json is not the same contract.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2395",
+      "file_ids": [
+        "F-2374"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/BioactivityDataAcquisition",
+        "path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+        "original_path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+        "action": "Изменение/создание",
+        "git_blob": "3ff597eefb3dfdb7f16a6a56bbbb559bcf473c53"
+      },
+      "disposition": "planned_path_present",
+      "observed": [
+        {
+          "repo": "SatoryKono/BioactivityDataAcquisition",
+          "path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+          "git_blob": "3ff597eefb3dfdb7f16a6a56bbbb559bcf473c53"
+        }
+      ],
+      "finding": "Path matches the normalized plan; presence is not individual behavior acceptance.",
+      "approval": "pending"
+    },
+    {
+      "operation_id": "OP-2399",
+      "file_ids": [
+        "F-2378"
+      ],
+      "sources": [
+        "rev02"
+      ],
+      "planned": {
+        "repo": "SatoryKono/engineering",
+        "path": "src/toolkit/tests/test_command_authorization.py",
+        "original_path": "engineering/toolkit/tests/test_command_authorization.py",
+        "action": "Изменение/создание",
+        "git_blob": null
+      },
+      "disposition": "planned_path_absent",
+      "observed": [
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/tests/test_evidence_verdicts.py",
+          "git_blob": "83f5f6edfc7f83ef0be9e2bd7f6df71e6fa1efab"
+        },
+        {
+          "repo": "SatoryKono/engineering",
+          "path": "src/toolkit/tests/test_evidence_compatibility.py",
+          "git_blob": "3211f0f79408fec27fcadd107d2f391a9b530592"
+        }
+      ],
+      "finding": "Related suites exist, not proof that the specific planned two-port and authorization scenarios are all covered.",
+      "approval": "pending"
+    }
+  ],
+  "merged_changes": [
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": ".github/tooling/rf002/evidence.txt",
+      "git_blob": "fb5f0b342c4e40995b861d37d812ffb8aad300ae",
+      "pull_requests": [
+        13622
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": ".github/workflows/rf002-toolkit-pilot.yml",
+      "git_blob": "58dc6c0a58ecaa2ffd47c3327fc1404e26fecac4",
+      "pull_requests": [
+        13622,
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "configs/quality/engineering_release_set.json",
+      "git_blob": "45396b8b7368bc5cd328ee4e00293a7f98fe8148",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "grafana/plugins/bioetl-selectorshell-panel/dist-adaptive/build-provenance.json",
+      "git_blob": "69047059440384ae212e14058d228072d693f73f",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "collateral_not_rf003_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "scripts/engineering/ci/pr_lane_results.py",
+      "git_blob": "f75f15343c337b7f8a04bf9c3a1db08fa701c647",
+      "pull_requests": [
+        13622,
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "src/bioetl_engineering/toolchain_identity.py",
+      "git_blob": "88daab567a94c875244ffd52c248ae735ccb6d51",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "src/memory/proof.py",
+      "git_blob": "6633dcd7685d90dcf608fd2e1df7331054bc07c1",
+      "pull_requests": [
+        13622,
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "tests/architecture/test_residual_osv_9853.py",
+      "git_blob": "dbe2a6af4692a4eada60585345fb35224e57095f",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "collateral_not_rf003_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "tests/unit/scripts/engineering/ci/test_pr_lane_results_closeout_routes.py",
+      "git_blob": "9c6c2912c98836b6c9082fd8efdf529f7314b163",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "tests/unit/scripts/engineering/ci/test_pr_lane_results_toolchain_identity_routes.py",
+      "git_blob": "e1f2376ab35f2600fc0b300569cc880b963ce1ad",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "tests/unit/scripts/engineering/qa/test_proof_or_stop.py",
+      "git_blob": "2eb86f12781b477b522e75f3293ff7055b996654",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/BioactivityDataAcquisition",
+      "path": "tests/unit/scripts/engineering/test_toolchain_identity.py",
+      "git_blob": "3ff597eefb3dfdb7f16a6a56bbbb559bcf473c53",
+      "pull_requests": [
+        13630
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "pyproject.toml",
+      "git_blob": "8ca91c1068551920b5878cfb9a2fc896ea7f3f85",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/scripts/check_packages.py",
+      "git_blob": "418b5aebc6071fd344a5c76d7b1809bacd8582eb",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/pyproject.toml",
+      "git_blob": "3caf616043f327b9e46063f125c7c3257b600ebf",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/src/research_devkit/evidence/__init__.py",
+      "git_blob": "3a437646af2ab95d0ae234f2c1a5568c5359bef5",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/src/research_devkit/evidence/bundle.py",
+      "git_blob": "79b7a424fc03c691f551485c927b1b271de45381",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/src/research_devkit/evidence/serialization.py",
+      "git_blob": "227a9bb729fb437227ed2198200667e6121b3f47",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/src/research_devkit/evidence/verify.py",
+      "git_blob": "3bfdea94863be2265fbe96a99c606bb3a4c5a9fa",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/tests/test_evidence_compatibility.py",
+      "git_blob": "3211f0f79408fec27fcadd107d2f391a9b530592",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/tests/test_evidence_verdicts.py",
+      "git_blob": "83f5f6edfc7f83ef0be9e2bd7f6df71e6fa1efab",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    },
+    {
+      "repo": "SatoryKono/engineering",
+      "path": "src/toolkit/tests/test_installed_paths.py",
+      "git_blob": "7aa989b726baf4318f7a56b7fd7a31e8748b5bee",
+      "pull_requests": [
+        17
+      ],
+      "classification": "implementation_or_validation_evidence"
+    }
+  ]
+}

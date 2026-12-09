@@ -15,6 +15,10 @@ Use [the migration epic and its ordered issues](https://github.com/SatoryKono/en
 
 ## RF-003: known file-level VT-00 evidence
 
+See the [proposed replacement register](rf003-vt00-replacement.md) for a
+complete reconciliation of the available rev02 RF-003 rows and merged changes.
+Owner acceptance of the replacement remains pending.
+
 This matrix is scoped to the ten known RF-003 rows with source blobs in rev02. All ten match the [rev07 Git source baseline](https://github.com/SatoryKono/BioactivityDataAcquisition/commit/de8a3be6c9ffaa5e9455c79378b7013323e6a46b); this comparison does **not** establish that rev07 lists exactly these rows or approves these destinations. The current column was also compared with the [accepted #13630 merge](https://github.com/SatoryKono/BioactivityDataAcquisition/commit/14536032429092b64f74ec63747a1641fabc840e); all ten current blobs equal that accepted merge. The two changes from the baseline are therefore already present in the reviewed implementation, not new drift after its merge.
 
 | F-ID (rev02) | BioETL source path | Baseline Git blob | Accepted and current Git blob |
