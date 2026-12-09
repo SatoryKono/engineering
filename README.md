@@ -19,6 +19,13 @@ instructions in [.coderabbit.yaml](.coderabbit.yaml) and
 [.github/copilot-instructions.md](.github/copilot-instructions.md).
 Reviewers advise. The repository owner decides whether to merge.
 
+## Migration plan and status
+
+Start with the [migration index](docs/architecture/migration-plan.md) and the
+[tracking issue](https://github.com/SatoryKono/engineering/issues/4) for the active
+sequence, acceptance gates and provenance. Older plan references document
+historical decisions; they are not the current status.
+
 ## Validate a checkout
 
 Use Python 3.12 or 3.13 on Linux or Windows. From the repository root run
